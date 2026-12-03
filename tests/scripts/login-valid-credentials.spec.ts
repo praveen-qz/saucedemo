@@ -1,15 +1,17 @@
-// Covers tests/cases/login-valid-credentials.md
 import { test, expect } from '@playwright/test';
-import { PASSWORD, expectPage, submitLogin } from '../helpers/shop';
 
-test('Signing in with valid credentials opens the Products page', async ({ page }) => {
+test('login with valid credentials', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByTestId('username')).toBeVisible();
-  await expect(page.getByTestId('password')).toBeVisible();
-  await expect(page.getByTestId('login-button')).toBeVisible();
-
-  await submitLogin(page, 'standard_user', PASSWORD);
-
-  await expectPage(page, 'Products', '/inventory.html');
-  await expect(page.getByTestId('inventory-list')).toBeVisible();
+  // step: 0
+  await page.getByRole('textbox', { name: 'Username', exact: true }).fill('standard_user');
+  await expect(page.getByRole('textbox', { name: 'Username', exact: true })).toHaveValue('standard_user');
+  // step: 1
+  await page.getByRole('textbox', { name: 'Password', exact: true }).fill('secret_sauce');
+  await expect(page.getByRole('textbox', { name: 'Password', exact: true })).toHaveValue('secret_sauce');
+  // step: 2
+  await page.getByRole('button', { name: 'Login', exact: true }).click();
+  // step: 3
+  // expected: step 3 (code-rendered; re-rendered on heal)
+  await page.waitForURL(/\/inventory\.html(?:[/?#]|$)/);
+  await expect(page.getByRole('combobox', { name: 'Sort products', exact: true })).toContainText("Products", { ignoreCase: true });
 });

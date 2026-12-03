@@ -12,6 +12,6 @@ export default defineConfig({
   },
   projects: [
     // Uses the locally installed Google Chrome, so no browser download is needed.
-    { name: 'chrome', use: { ...devices['Desktop Chrome'], channel: 'chrome' } },
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
   ],
 });

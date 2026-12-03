@@ -12,5 +12,5 @@ environments:
     baseUrl: https://www.saucedemo.com/
     credentials: {}
 policies:
-  trustMode: suggest
+  trustMode: observe
 connectors: {}

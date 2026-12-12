@@ -1,4 +1,3 @@
-// Covers tests/cases/renew/renew-product-details-direct-url-requires-login.md
 import { test, expect } from '@playwright/test';
 
 test('A product details URL cannot be opened without signing in', async ({ page }) => {

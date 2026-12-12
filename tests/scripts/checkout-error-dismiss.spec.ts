@@ -1,4 +1,3 @@
-// Covers tests/cases/renew/renew-checkout-error-dismiss.md
 import { test, expect } from '@playwright/test';
 import { addToCart, expectPage, openCart, signIn, startCheckout } from '../helpers/shop';
 

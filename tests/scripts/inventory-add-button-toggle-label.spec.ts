@@ -1,4 +1,3 @@
-// Covers tests/cases/renew/renew-inventory-add-button-toggle-label.md
 import { test, expect } from '@playwright/test';
 import { signIn } from '../helpers/shop';
 

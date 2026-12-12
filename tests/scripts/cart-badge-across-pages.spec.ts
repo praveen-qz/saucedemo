@@ -1,4 +1,3 @@
-// Covers tests/cases/renew/renew-cart-badge-across-pages.md
 import { test, expect } from '@playwright/test';
 import { addToCart, openCart, signIn } from '../helpers/shop';
 

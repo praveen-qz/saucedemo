@@ -1,4 +1,3 @@
-// Covers tests/cases/renew/renew-sort-name-za-first-item.md
 import { test, expect } from '@playwright/test';
 import { signIn } from '../helpers/shop';
 
